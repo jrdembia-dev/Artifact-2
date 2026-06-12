@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everyday Heroes — Personal Narrative Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --purple: #534AB7;
+  --purple-light: #EEEDFE;
+  --purple-mid: #CECBF6;
+  --teal: #0F6E56;
+  --teal-light: #E1F5EE;
+  --teal-mid: #9FE1CB;
+  --amber: #BA7517;
+  --amber-light: #FAEEDA;
+  --amber-mid: #FAC775;
+  --coral: #993C1D;
+  --coral-light: #FAECE7;
+  --coral-mid: #F5C4B3;
+  --gray-bg: #F6F5F1;
+  --gray-border: #E2E0D8;
+  --text: #1A1A1A;
+  --text-muted: #666;
+}
+
+body { font-family: 'Inter', sans-serif; background: var(--gray-bg); color: var(--text); min-height: 100vh; }
+
+.site-header { background: var(--purple); color: white; padding: 0; }
+.header-inner { max-width: 960px; margin: 0 auto; padding: 2.5rem 2rem 2rem; display: flex; gap: 2rem; align-items: flex-end; justify-content: space-between; }
+.header-text .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; margin-bottom: 0.4rem; }
+.header-text h1 { font-family: 'Playfair Display', serif; font-size: 36px; line-height: 1.15; margin-bottom: 0.5rem; }
+.header-text .tagline { font-size: 14px; opacity: 0.8; line-height: 1.6; max-width: 420px; }
+.header-steps { display: flex; gap: 6px; flex-shrink: 0; }
+.step-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+.step-dot.done { background: white; }
+
+.nav-tabs { background: #3C3489; display: flex; overflow-x: auto; max-width: 100%; }
+.nav-tab { padding: 0.9rem 1.4rem; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.6); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; display: flex; align-items: center; gap: 6px; transition: all 0.15s; background: none; border-top: none; border-left: none; border-right: none; }
+.nav-tab:hover { color: white; }
+.nav-tab.active { color: white; border-bottom-color: #FAC775; }
+
+.main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+.section-head { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+.section-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.section-head h2 { font-size: 22px; font-weight: 600; margin-bottom: 0.25rem; }
+.section-head p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+.card { background: white; border-radius: 14px; border: 1px solid var(--gray-border); padding: 1.5rem; margin-bottom: 1.25rem; }
+.card h3 { font-size: 15px; font-weight: 600; margin-bottom: 0.75rem; }
+
+/* VIDEO EMBED */
+.video-wrap {
+  background: var(--purple-light);
+  border: 1px solid var(--purple-mid);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+}
+.video-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--purple); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 6px; }
+.video-caption { font-size: 12px; color: var(--text-muted); margin-top: 0.6rem; line-height: 1.5; }
+.video-frame { width: 100%; aspect-ratio: 16/9; border-radius: 8px; border: none; }
+
+/* EXAMPLE NARRATIVE */
+.example-box {
+  background: #FFFDF5;
+  border: 1.5px solid var(--amber-mid);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  position: relative;
+}
+.example-box .ex-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 5px;
+}
+.example-box .ex-text {
+  font-size: 14px; line-height: 1.85; color: #3a2f00;
+  font-family: 'Playfair Display', serif;
+}
+.example-box .ex-note {
+  margin-top: 0.75rem; font-size: 12px; color: var(--amber);
+  font-family: 'Inter', sans-serif; font-style: italic;
+}
+.highlight { background: #FAC775; border-radius: 3px; padding: 0 3px; }
+
+/* TRAIT CHIPS */
+.trait-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; }
+.trait-chip { padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--gray-border); background: white; font-size: 13px; cursor: pointer; transition: all 0.15s; color: var(--text); }
+.trait-chip:hover { border-color: var(--purple); color: var(--purple); }
+.trait-chip.selected { background: var(--purple); border-color: var(--purple); color: white; }
+
+.input-field { width: 100%; border: 1.5px solid var(--gray-border); border-radius: 8px; padding: 0.65rem 0.85rem; font-size: 14px; font-family: 'Inter', sans-serif; color: var(--text); margin-bottom: 0.75rem; transition: border-color 0.15s; resize: vertical; }
+.input-field:focus { outline: none; border-color: var(--purple); }
+.input-label { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; display: block; }
+
+/* ARC */
+.arc-wrap { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+.arc-box { border-radius: 12px; padding: 1rem; border: 1.5px solid transparent; }
+.arc-box .arc-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+.arc-box .arc-q { font-size: 12px; line-height: 1.55; margin-bottom: 0.6rem; }
+.arc-box textarea { width: 100%; border: 1.5px solid rgba(0,0,0,0.1); border-radius: 8px; padding: 0.55rem 0.7rem; font-size: 12px; font-family: 'Inter', sans-serif; resize: vertical; min-height: 90px; background: rgba(255,255,255,0.7); }
+.arc-box textarea:focus { outline: none; border-color: rgba(0,0,0,0.3); }
+.arc-box.beginning { background: var(--teal-light); border-color: var(--teal-mid); }
+.arc-box.beginning .arc-label { color: var(--teal); }
+.arc-box.middle { background: var(--amber-light); border-color: var(--amber-mid); }
+.arc-box.middle .arc-label { color: var(--amber); }
+.arc-box.end { background: var(--coral-light); border-color: var(--coral-mid); }
+.arc-box.end .arc-label { color: var(--coral); }
+
+/* SENSES */
+.sense-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; margin-bottom: 1rem; }
+.sense-box { border-radius: 12px; padding: 0.85rem 0.6rem; text-align: center; border: 1.5px solid var(--gray-border); background: white; cursor: pointer; transition: all 0.15s; }
+.sense-box:hover { border-color: var(--purple); }
+.sense-box.active { border-color: var(--purple); background: var(--purple-light); }
+.sense-box .sense-icon { font-size: 22px; margin-bottom: 5px; display: block; }
+.sense-box .sense-name { font-size: 11px; font-weight: 600; color: var(--text-muted); }
+.sense-detail { display: none; margin-top: 1rem; }
+.sense-detail.show { display: block; }
+
+/* STARTERS */
+.starters-wrap { display: flex; flex-direction: column; gap: 8px; }
+.starter-row { display: flex; align-items: flex-start; gap: 10px; background: var(--gray-bg); border-radius: 8px; padding: 0.65rem 0.85rem; border: 1px solid var(--gray-border); }
+.starter-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; flex-shrink: 0; margin-top: 1px; }
+.starter-text { font-size: 13px; color: var(--text-muted); line-height: 1.6; font-style: italic; }
+
+/* CHECKLIST */
+.checklist { display: flex; flex-direction: column; gap: 8px; }
+.check-row { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.check-box { width: 20px; height: 20px; border-radius: 5px; border: 2px solid var(--gray-border); flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.check-row.checked .check-box { background: var(--purple); border-color: var(--purple); }
+.check-row.checked .check-box::after { content: '✓'; color: white; font-size: 11px; font-weight: 700; }
+.check-label { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.check-row.checked .check-label { color: var(--text); text-decoration: line-through; opacity: 0.5; }
+
+/* PREVIEW */
+.preview-box { background: white; border-radius: 14px; border: 2px dashed var(--gray-border); padding: 2rem; min-height: 200px; font-size: 14px; line-height: 1.85; color: var(--text); white-space: pre-wrap; }
+
+/* BUTTONS */
+.btn-primary { display: inline-flex; align-items: center; gap: 6px; background: var(--purple); color: white; border: none; border-radius: 8px; padding: 0.65rem 1.25rem; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.15s; font-family: 'Inter', sans-serif; }
+.btn-primary:hover { background: #3C3489; }
+.btn-secondary { display: inline-flex; align-items: center; gap: 6px; background: white; color: var(--text); border: 1.5px solid var(--gray-border); border-radius: 8px; padding: 0.65rem 1.25rem; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.15s; font-family: 'Inter', sans-serif; margin-left: 8px; }
+.btn-secondary:hover { border-color: var(--purple); color: var(--purple); }
+.btn-row { display: flex; gap: 8px; margin-top: 1rem; flex-wrap: wrap; align-items: center; }
+
+.tip-box { background: var(--amber-light); border-left: 3px solid var(--amber); border-radius: 0 10px 10px 0; padding: 0.75rem 1rem; font-size: 13px; color: #5a3a00; line-height: 1.65; margin-bottom: 1rem; }
+.tip-box strong { color: var(--amber); }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+@media (max-width: 620px) {
+  .arc-wrap { grid-template-columns: 1fr; }
+  .sense-grid { grid-template-columns: repeat(3,1fr); }
+  .header-inner { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .header-text h1 { font-size: 26px; }
+  .two-col { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-text">
+      <div class="eyebrow">5th Grade ELA · Everyday Heroes Unit</div>
+      <h1>Personal Narrative<br>Story Planner</h1>
+      <div class="tagline">Plan your story about someone in your community who makes a difference — step by step.</div>
+    </div>
+    <div class="header-steps" id="stepDots"></div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="goTab(0)"><i class="ti ti-user-heart"></i> My Hero</button>
+    <button class="nav-tab" onclick="goTab(1)"><i class="ti ti-timeline"></i> Story Arc</button>
+    <button class="nav-tab" onclick="goTab(2)"><i class="ti ti-eye"></i> Sensory Details</button>
+    <button class="nav-tab" onclick="goTab(3)"><i class="ti ti-pencil"></i> Sentence Starters</button>
+    <button class="nav-tab" onclick="goTab(4)"><i class="ti ti-checklist"></i> Checklist</button>
+    <button class="nav-tab" onclick="goTab(5)"><i class="ti ti-file-text"></i> My Draft</button>
+  </nav>
+</header>
+
+<main class="main">
+
+  <div id="tab0" class="panel active">
+    <div class="section-head">
+      <div class="section-icon" style="background:var(--purple-light);color:var(--purple);"><i class="ti ti-user-heart"></i></div>
+      <div>
+        <h2>Who is your everyday hero?</h2>
+        <p>Think about someone in your community — a neighbor, a coach, a family member — who makes a difference. This is who your story will be about.</p>
+      </div>
+    </div>
+
+    <div class="video-wrap">
+      <div class="video-label"><i class="ti ti-brand-youtube"></i> Watch first: What makes someone a hero?</div>
+      <iframe class="video-frame" src="https://www.youtube.com/embed/V3BCA_52zfY" title="What is a Hero?" allowfullscreen></iframe>
+      <div class="video-caption">After watching, think: who in your neighborhood or community shows these qualities? They don't have to be famous — the best heroes are everyday people.</div>
+    </div>
+
+    <div class="card">
+      <h3>Name your hero</h3>
+      <label class="input-label">Hero's name</label>
+      <input class="input-field" type="text" id="heroName" placeholder="e.g. My grandmother, Coach Rivera, Ms. Johnson..." oninput="updatePreview()">
+      <label class="input-label">Who are they to you? (relationship)</label>
+      <input class="input-field" type="text" id="heroRelation" placeholder="e.g. my neighbor, my coach, a local firefighter..." oninput="updatePreview()">
+      <label class="input-label">What do they do that makes them a hero?</label>
+      <textarea class="input-field" id="heroWhat" rows="3" placeholder="Write 1–2 sentences about what this person does..." oninput="updatePreview()"></textarea>
+    </div>
+
+    <div class="card">
+      <h3>Pick their character traits</h3>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:0.85rem;">Click all the words that describe your hero:</p>
+      <div class="trait-grid" id="traitGrid"></div>
+      <label class="input-label" style="margin-top:0.5rem;">Your own word (optional)</label>
+      <input class="input-field" type="text" id="customTrait" placeholder="Add your own trait..." oninput="updatePreview()">
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label"><i class="ti ti-bulb"></i> Example — Student intro paragraph</div>
+      <div class="ex-text">
+        My hero is <span class="highlight">my neighbor, Mr. Okafor</span>. Every Saturday morning, without anyone asking him to, he sweeps the sidewalk in front of every house on our block. He is <span class="highlight">generous, hardworking, and humble</span> — he never expects a thank you, and he never gets one from most people. But I see him. And I think that's exactly what makes him a hero.
+      </div>
+      <div class="ex-note">Notice: specific name + relationship, character traits shown through action, personal connection at the end.</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="goTab(1)"><i class="ti ti-arrow-right"></i> Next: Plan my story</button>
+    </div>
+  </div>
+
+  <div id="tab1" class="panel">
+    <div class="section-head">
+      <div class="section-icon" style="background:var(--teal-light);color:var(--teal);"><i class="ti ti-timeline"></i></div>
+      <div>
+        <h2>Plan your story arc</h2>
+        <p>Every great narrative has a beginning, middle, and end. Map out what happens in each part of your story.</p>
+      </div>
+    </div>
+
+    <div class="video-wrap">
+      <div class="video-label"><i class="ti ti-brand-youtube"></i> Watch: How to structure a personal narrative</div>
+      <iframe class="video-frame" src="https://www.youtube.com/embed/bSMnbOTSFyY" title="Personal Narrative Structure" allowfullscreen></iframe>
+      <div class="video-caption">Pay attention to how the writer zooms in on one specific moment — not the whole story of their life. That's your goal too.</div>
+    </div>
+
+    <div class="tip-box"><strong>Tip:</strong> Zoom in on ONE moment with your hero — not their whole life. The best personal narratives focus on a single scene or event that shows who they really are.</div>
+
+    <div class="arc-wrap">
+      <div class="arc-box beginning">
+        <div class="arc-label">Beginning</div>
+        <div class="arc-q">Set the scene. Where are you? Who is there? What is about to happen?</div>
+        <textarea id="arcBegin" placeholder="Start your story here..." oninput="updatePreview()"></textarea>
+      </div>
+      <div class="arc-box middle">
+        <div class="arc-label">Middle</div>
+        <div class="arc-q">What does your hero do or say? What problem do they face or solve?</div>
+        <textarea id="arcMiddle" placeholder="This is the main action..." oninput="updatePreview()"></textarea>
+      </div>
+      <div class="arc-box end">
+        <div class="arc-label">End</div>
+        <div class="arc-q">How did it feel? What did you learn? Why does this moment matter?</div>
+        <textarea id="arcEnd" placeholder="Wrap up your story..." oninput="updatePreview()"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Your hook — the first sentence</h3>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:0.85rem;">A great narrative grabs the reader right away. Click a style to use it as your opener:</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:1rem;">
+        <div style="background:var(--teal-light);border-radius:8px;padding:0.65rem 0.85rem;font-size:13px;color:var(--teal);cursor:pointer;" onclick="setHook(this)">Start with action: <em>"The moment she handed me the umbrella, I knew she was different."</em></div>
+        <div style="background:var(--amber-light);border-radius:8px;padding:0.65rem 0.85rem;font-size:13px;color:var(--amber);cursor:pointer;" onclick="setHook(this)">Start with dialogue: <em>"'Don't worry,' he said quietly. 'I've got you.'"</em></div>
+        <div style="background:var(--purple-light);border-radius:8px;padding:0.65rem 0.85rem;font-size:13px;color:var(--purple);cursor:pointer;" onclick="setHook(this)">Start with feeling: <em>"I never expected to find a hero in my own neighborhood — until one Tuesday morning changed everything."</em></div>
+      </div>
+      <label class="input-label">Write your own hook</label>
+      <textarea class="input-field" id="myHook" rows="2" placeholder="Your opening sentence..." oninput="updatePreview()"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="goTab(0)"><i class="ti ti-arrow-left"></i> Back</button>
+      <button class="btn-primary" onclick="goTab(2)"><i class="ti ti-arrow-right"></i> Next: Add details</button>
+    </div>
+  </div>
+
+  <div id="tab2" class="panel">
+    <div class="section-head">
+      <div class="section-icon" style="background:var(--amber-light);color:var(--amber);"><i class="ti ti-eye"></i></div>
+      <div>
+        <h2>Add sensory details</h2>
+        <p>Strong narratives paint a picture with words. Use your five senses to bring the reader into the moment with your hero.</p>
+      </div>
+    </div>
+
+    <div class="video-wrap">
+      <div class="video-label"><i class="ti ti-brand-youtube"></i> Watch: Show, don't tell — descriptive writing</div>
+      <iframe class="video-frame" src="https://www.youtube.com/embed/ctaPAm14L10" title="Show Don't Tell Writing" allowfullscreen></iframe>
+      <div class="video-caption">The trick: instead of writing "she was kind," show us what kindness looked like, sounded like, and felt like in that moment.</div>
+    </div>
+
+    <div class="card">
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem;">Click a sense to open the writing box:</p>
+      <div class="sense-grid">
+        <div class="sense-box" id="sense0" onclick="toggleSense(0)"><span class="sense-icon">👁️</span><div class="sense-name">See</div></div>
+        <div class="sense-box" id="sense1" onclick="toggleSense(1)"><span class="sense-icon">👂</span><div class="sense-name">Hear</div></div>
+        <div class="sense-box" id="sense2" onclick="toggleSense(2)"><span class="sense-icon">👃</span><div class="sense-name">Smell</div></div>
+        <div class="sense-box" id="sense3" onclick="toggleSense(3)"><span class="sense-icon">✋</span><div class="sense-name">Touch</div></div>
+        <div class="sense-box" id="sense4" onclick="toggleSense(4)"><span class="sense-icon">💬</span><div class="sense-name">Feel</div></div>
+      </div>
+      <div class="sense-detail" id="sd0">
+        <label class="input-label">What do you SEE in this moment?</label>
+        <textarea class="input-field" id="senseText0" rows="2" placeholder="e.g. Her worn garden gloves, the sunlight through the window, his big smile..." oninput="updatePreview()"></textarea>
+      </div>
+      <div class="sense-detail" id="sd1">
+        <label class="input-label">What do you HEAR?</label>
+        <textarea class="input-field" id="senseText1" rows="2" placeholder="e.g. The sound of his laugh, kids playing outside, a quiet hum..." oninput="updatePreview()"></textarea>
+      </div>
+      <div class="sense-detail" id="sd2">
+        <label class="input-label">What do you SMELL?</label>
+        <textarea class="input-field" id="senseText2" rows="2" placeholder="e.g. Fresh bread, cut grass, the coffee she always made..." oninput="updatePreview()"></textarea>
+      </div>
+      <div class="sense-detail" id="sd3">
+        <label class="input-label">What do you FEEL or TOUCH?</label>
+        <textarea class="input-field" id="senseText3" rows="2" placeholder="e.g. A warm handshake, the cold air, my heart racing..." oninput="updatePreview()"></textarea>
+      </div>
+      <div class="sense-detail" id="sd4">
+        <label class="input-label">What do you FEEL inside (emotions)?</label>
+        <textarea class="input-field" id="senseText4" rows="2" placeholder="e.g. Proud, surprised, safe, inspired, grateful..." oninput="updatePreview()"></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="goTab(1)"><i class="ti ti-arrow-left"></i> Back</button>
+      <button class="btn-primary" onclick="goTab(3)"><i class="ti ti-arrow-right"></i> Next: Sentence starters</button>
+    </div>
+  </div>
+
+  <div id="tab3" class="panel">
+    <div class="section-head">
+      <div class="section-icon" style="background:var(--coral-light);color:var(--coral);"><i class="ti ti-pencil"></i></div>
+      <div>
+        <h2>Sentence starters</h2>
+        <p>Use these to get writing when you feel stuck. You don't have to use all of them — just the ones that fit your story.</p>
+      </div>
+    </div>
+
+    <div class="video-wrap">
+      <div class="video-label"><i class="ti ti-brand-youtube"></i> Watch: Tips for writing personal narratives</div>
+      <iframe class="video-frame" src="https://www.youtube.com/embed/GkmMmBvFMKw" title="Personal Narrative Writing Tips" allowfullscreen></iframe>
+      <div class="video-caption">Notice how the writer uses their own voice — it sounds like a real person talking, not a textbook. Your voice is what makes your story unique.</div>
+    </div>
+
+    <div class="card">
+      <h3>To introduce your hero</h3>
+      <div class="starters-wrap">
+        <div class="starter-row"><span class="starter-tag" style="background:var(--purple-light);color:var(--purple);">Opening</span><span class="starter-text">"The first time I realized _____ was a hero was when…"</span></div>
+        <div class="starter-row"><span class="starter-tag" style="background:var(--purple-light);color:var(--purple);">Opening</span><span class="starter-text">"Most people in my neighborhood know _____ for…, but what they don't know is…"</span></div>
+        <div class="starter-row"><span class="starter-tag" style="background:var(--purple-light);color:var(--purple);">Opening</span><span class="starter-text">"Every single day, without being asked, _____ would…"</span></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="goTab(2)"><i class="ti ti-arrow-left"></i> Back</button>
+      <button class="btn-primary" onclick="goTab(4)"><i class="ti ti-arrow-right"></i> Next: Checklist</button>
+    </div>
+  </div>
+
+  <div id="tab4" class="panel">
+    <div class="section-head">
+      <div class="section-icon" style="background:var(--teal-light);color:var(--teal);"><i class="ti ti-checklist"></i></div>
+      <div>
+        <h2>Writer's checklist</h2>
+        <p>Before you write your final draft, make sure your narrative has all the ingredients of a strong personal story. Check off each one!</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Story structure</h3>
+      <div class="checklist">
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-label">My story has a clear beginning, middle, and end.</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-label">I start with a strong hook that grabs the reader's attention.</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-label">I zoomed in on one specific moment with my hero (not their whole life).</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-label">My ending explains why this moment matters to me.</span></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="goTab(3)"><i class="ti ti-arrow-left"></i> Back</button>
+      <button class="btn-primary" onclick="goTab(5)"><i class="ti ti-arrow-right"></i> See my draft outline</button>
+    </div>
+  </div>
+
+  <div id="tab5" class="panel">
+    <div class="section-head">
+      <div class="section-icon" style="background:var(--purple-light);color:var(--purple);"><i class="ti ti-file-text"></i></div>
+      <div>
+        <h2>Your story outline</h2>
+        <p>Here's everything you've planned, pulled together. Use this to write your final personal narrative!</p>
+      </div>
+    </div>
+
+    <div class="preview-box" id="previewBox"><em>Fill in the earlier sections and your outline will appear here automatically...</em></div>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="window.print()"><i class="ti ti-printer"></i> Print my outline</button>
+      <button class="btn-secondary" onclick="goTab(0)"><i class="ti ti-refresh"></i> Start over</button>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const traits = ['Brave','Kind','Hardworking','Patient','Generous','Creative','Loyal','Determined','Caring','Honest','Helpful','Strong','Hopeful','Funny','Wise','Humble'];
+const traitGrid = document.getElementById('traitGrid');
+let selectedTraits = [];
+traits.forEach(t => {
+  const chip = document.createElement('div');
+  chip.className = 'trait-chip';
+  chip.textContent = t;
+  chip.onclick = () => {
+    chip.classList.toggle('selected');
+    if (chip.classList.contains('selected')) selectedTraits.push(t);
+    else selectedTraits = selectedTraits.filter(x => x !== t);
+    updatePreview();
+  };
+  traitGrid.appendChild(chip);
+});
+
+const tabEls = document.querySelectorAll('.nav-tab');
+const panelEls = document.querySelectorAll('.panel');
+const dots = document.getElementById('stepDots');
+for (let i = 0; i < 6; i++) {
+  const d = document.createElement('div');
+  d.className = 'step-dot' + (i === 0 ? ' done' : '');
+  dots.appendChild(d);
+}
+
+function goTab(n) {
+  tabEls.forEach((t, i) => t.classList.toggle('active', i === n));
+  panelEls.forEach((p, i) => p.classList.toggle('active', i === n));
+  document.querySelectorAll('.step-dot').forEach((d, i) => d.classList.toggle('done', i <= n));
+  if (n === 5) updatePreview();
+  window.scrollTo(0, 0);
+}
+
+function setHook(el) {
+  const text = el.querySelector('em').textContent.replace(/[""]/g, '"');
+  document.getElementById('myHook').value = text;
+  updatePreview();
+}
+
+function toggleSense(n) {
+  document.getElementById('sense'+n).classList.toggle('active');
+  document.getElementById('sd'+n).classList.toggle('show');
+}
+
+function toggleCheck(row) { row.classList.toggle('checked'); }
+
+function g(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+
+function updatePreview() {
+  const name = g('heroName') || '[your hero]';
+  const relation = g('heroRelation') || '[your relationship]';
+  const what = g('heroWhat');
+  const traits2 = [...selectedTraits, g('customTrait')].filter(Boolean).join(', ');
+  const hook = g('myHook');
+  const begin = g('arcBegin');
+  const middle = g('arcMiddle');
+  const end = g('arcEnd');
+  const senses = [['See',g('senseText0')],['Hear',g('senseText1')],['Smell',g('senseText2')],['Touch/Feel',g('senseText3')],['Emotions',g('senseText4')]].filter(s=>s[1]);
+
+  let out = 'MY EVERYDAY HERO NARRATIVE PLAN\n' + '─'.repeat(40) + '\n\n';
+  out += `HERO: ${name} (${relation})\n`;
+  if (what) out += `What they do: ${what}\n`;
+  if (traits2) out += `Character traits: ${traits2}\n`;
+  out += '\n';
+  if (hook) out += `HOOK / OPENING LINE:\n${hook}\n\n`;
+  if (begin||middle||end) {
+    out += 'STORY ARC:\n';
+    if (begin) out += `Beginning — ${begin}\n\n`;
+    if (middle) out += `Middle — ${middle}\n\n`;
+    if (end) out += `End — ${end}\n\n`;
+  }
+  if (senses.length) {
+    out += 'SENSORY DETAILS:\n';
+    senses.forEach(s => { out += `• ${s[0]}: ${s[1]}\n`; });
+  }
+
+  const box = document.getElementById('previewBox');
+  if (out.length < 90) { box.innerHTML = '<em>Fill in the earlier sections and your outline will appear here automatically...</em>'; return; }
+  box.textContent = out;
+}
+</script>
+</body>
+</html>
